@@ -85,9 +85,11 @@ export default function McDonaldsMapApp({ username }: { username: string }) {
   const mapRef = useRef<LeafletMap | null>(null);
 
   const [isLoaded, setIsLoaded] = useState(false);
+
+  const BACKEND_URL = "https://bigmap-production.up.railway.app";
   // localStorage: Laden beim Start
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_API_URL}/progress/${username}`)
+    fetch(`${BACKEND_URL}/progress/${username}`)
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data.visited)) {
@@ -102,7 +104,7 @@ export default function McDonaldsMapApp({ username }: { username: string }) {
   useEffect(() => {
     if (!isLoaded) return; // 👈 noch nicht geladen? Dann nichts tun
   
-    fetch(`${process.env.REACT_APP_API_URL}/progress`, {
+    fetch(`${BACKEND_URL}/progress`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, visited }),
