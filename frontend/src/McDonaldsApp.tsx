@@ -140,14 +140,24 @@ export default function McDonaldsMapApp({ username }: { username: string }) {
         point([mcd.coords[1], mcd.coords[0]], { id: mcd.id })
       )
     );
-
+  
     const bounds = bbox(points);
     const voronoiResult = voronoi(points, { bbox: bounds });
-
+  
     if (voronoiResult && voronoiResult.features.length > 0) {
+      // IDs korrekt übernehmen
+      voronoiResult.features.forEach((feature, index) => {
+        const pointProps = points.features[index]?.properties;
+        feature.properties = {
+          ...feature.properties,
+          id: pointProps?.id ?? index,
+        };
+      });
+  
       setVoronoiPolygons(voronoiResult.features);
     }
   }, []);
+  
 
   const visitedCount = visited.length;
   const totalCount = mcDonalds.length;
