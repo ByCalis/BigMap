@@ -43,6 +43,7 @@ app.get("/progress/:username", (req, res) => {
   res.json({ visited: user.visited || [] });
 });
 
-app.listen(3001, () => {
-  console.log("🟢 Backend läuft auf http://localhost:3001");
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => {
+  console.log(`🟢 Backend läuft auf http://localhost:${PORT}`);
 });
