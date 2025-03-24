@@ -1,7 +1,7 @@
-import express from 'express';
-import cors from 'cors';
-import { LowSync } from 'lowdb';
-import { JSONFileSync } from 'lowdb/node'; // wichtig!
+import express from "express";
+import cors from "cors";
+import { LowSync } from "lowdb";
+import { JSONFileSync } from "lowdb/node"; // ✅ das ist wichtig!
 
 const app = express();
 app.use(cors());
