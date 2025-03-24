@@ -1,22 +1,21 @@
 import express from "express";
 import cors from "cors";
-import { LowSync } from "lowdb";
-import { JSONFileSync } from "lowdb/node"; 
+import low from "lowdb";
+import FileSync from "lowdb/adapters/FileSync.js";
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Datenbank initialisieren
-const adapter = new JSONFileSync("db.json");
-const db = new LowSync(adapter);
-db.read();
-db.data ||= { users: [] };
+const adapter = new FileSync("db.json");
+const db = low(adapter);
+
+db.defaults({ users: [] }).write();
 
 // Login
 app.post("/login", (req, res) => {
   const { username, password } = req.body;
-  const user = db.data.users.find((u) => u.username === username && u.password === password);
+  const user = db.get("users").find({ username, password }).value();
   if (user) {
     res.json({ success: true });
   } else {
@@ -27,17 +26,16 @@ app.post("/login", (req, res) => {
 // Fortschritt speichern
 app.post("/progress", (req, res) => {
   const { username, visited } = req.body;
-  const user = db.data.users.find((u) => u.username === username);
+  const user = db.get("users").find({ username }).value();
   if (!user) return res.status(404).json({ error: "User nicht gefunden" });
 
-  user.visited = visited;
-  db.write();
+  db.get("users").find({ username }).assign({ visited }).write();
   res.json({ success: true });
 });
 
 // Fortschritt abrufen
 app.get("/progress/:username", (req, res) => {
-  const user = db.data.users.find((u) => u.username === req.params.username);
+  const user = db.get("users").find({ username: req.params.username }).value();
   if (!user) return res.status(404).json({ error: "User nicht gefunden" });
 
   res.json({ visited: user.visited || [] });
