@@ -10,7 +10,7 @@ export default function LoginPage({ onLogin }: { onLogin: (user: string) => void
     e.preventDefault();
   
     try {
-      const res = await fetch("/login", {
+      const res = await fetch("https://bigmap-production.up.railway.app/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),
