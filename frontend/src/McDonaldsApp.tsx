@@ -87,7 +87,7 @@ export default function McDonaldsMapApp({ username }: { username: string }) {
   const [isLoaded, setIsLoaded] = useState(false);
   // localStorage: Laden beim Start
   useEffect(() => {
-    fetch(`/progress/${username}`)
+    fetch(`${process.env.REACT_APP_API_URL}/progress/${username}`)
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data.visited)) {
@@ -102,7 +102,7 @@ export default function McDonaldsMapApp({ username }: { username: string }) {
   useEffect(() => {
     if (!isLoaded) return; // 👈 noch nicht geladen? Dann nichts tun
   
-    fetch("/progress", {
+    fetch(`${process.env.REACT_APP_API_URL}/progress`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, visited }),
