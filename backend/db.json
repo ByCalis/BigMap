@@ -1,0 +1,14 @@
+{
+  "users": [
+    {
+      "username": "nils",
+      "password": "fatclan",
+      "visited": []
+    },
+    {
+      "username": "admin",
+      "password": "secret123",
+      "visited": []
+    }
+  ]
+}
