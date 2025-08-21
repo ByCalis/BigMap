@@ -1,46 +1,95 @@
-# Getting Started with Create React App
+# BigMap – McDonald's Deutschland Tracker
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+BigMap ist eine interaktive React-Anwendung, die alle **McDonald's Standorte in Deutschland** visualisiert.  
+Ziel ist es, Besuche zu dokumentieren, Fortschritte zu tracken und spielerisch ganz Deutschland zu „erobern“.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Features
 
-### `npm start`
+- **Kartenansicht** mit allen McDonald's-Filialen in Deutschland  
+- **Standort-Details**: Öffnungszeiten, Adresse, weitere Infos  
+- **Besuchs-Tracker**: Markiere besuchte Restaurants als „erledigt“  
+- **Regionale Färbung**: Bereiche auf der Karte färben sich **grün**, wenn der nächste McDonald's besucht wurde  
+- **Account-System** mit vorgefertigten Accounts zur Anmeldung  
+- **Fortschrittsanzeige**: Überblick, wie viele Restaurants bereits besucht wurden  
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+---
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## 📚 Inhaltsverzeichnis
 
-### `npm test`
+- [Features](#-features)  
+- [Technologien](#-technologien)  
+- [Installation](#-installation)  
+- [Nutzung](#-nutzung)  
+- [Struktur](#-struktur)  
+- [Hinweis](#-hinweis)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## 🛠️ Technologien
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **React** (Frontend-Framework)  
+- **Leaflet.js** (Kartenbibliothek)  
+- **GeoJSON** (Datenbasis der Standorte)  
+- **CSS/Styled Components** (UI-Design)  
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## ⚙️ Installation
 
-### `npm run eject`
+1. Repository klonen:
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```bash
+git clone https://github.com/<username>/BigMap.git
+cd BigMap
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2. Abhängigkeiten installieren:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```bash
+npm install
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+3. Entwicklungsserver starten:
 
-## Learn More
+```bash
+npm start
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+4. Anwendung öffnen unter:  
+[http://localhost:3000](http://localhost:3000)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
+
+## 📖 Nutzung
+
+1. Mit einem der vordefinierten Accounts anmelden.  
+2. Karte erkunden und auf einen McDonald's klicken.  
+3. Standort als „besucht“ markieren.  
+4. Fortschrittsanzeige beobachten – und sehen, wie sich die Karte dynamisch einfärbt.  
+
+---
+
+## 📂 Struktur
+
+```
+root
+├─ public/          # Statische Dateien
+├─ src/
+│  ├─ components/   # React-Komponenten (Karte, Tracker, Account)
+│  ├─ data/         # GeoJSON-Daten mit Standorten
+│  ├─ pages/        # Hauptseiten (Login, Map, Dashboard)
+│  ├─ services/     # Account-Logik, State-Management
+│  ├─ App.js        # Haupteinstieg
+│  └─ index.js      # Render-Entry
+└─ package.json
+```
+
+---
+
+## ⚠️ Hinweis
+
+- Das Account-System basiert aktuell auf **statischen Accounts** (kein produktives Auth-System).  
+- Die Standortdaten beziehen sich ausschließlich auf **Deutschland**.  
+- Dieses Projekt ist ein **privates Hobbyprojekt** und steht nicht in Verbindung mit McDonald's.
