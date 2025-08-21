@@ -43,7 +43,7 @@ Ziel ist es, Besuche zu dokumentieren, Fortschritte zu tracken und spielerisch g
 1. Repository klonen:
 
 ```bash
-git clone https://github.com/<username>/BigMap.git
+git clone https://github.com/ByCalis/BigMap.git
 cd BigMap
 ```
 
