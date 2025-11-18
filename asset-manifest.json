@@ -1,14 +1,14 @@
 {
   "files": {
     "main.css": "/BigMap/static/css/main.283abfc7.css",
-    "main.js": "/BigMap/static/js/main.3fad74bc.js",
+    "main.js": "/BigMap/static/js/main.013c8a0a.js",
     "static/media/mcd_logo.svg": "/BigMap/static/media/mcd_logo.f6aaf9fedd2c245015c276e060602624.svg",
     "index.html": "/BigMap/index.html",
     "main.283abfc7.css.map": "/BigMap/static/css/main.283abfc7.css.map",
-    "main.3fad74bc.js.map": "/BigMap/static/js/main.3fad74bc.js.map"
+    "main.013c8a0a.js.map": "/BigMap/static/js/main.013c8a0a.js.map"
   },
   "entrypoints": [
     "static/css/main.283abfc7.css",
-    "static/js/main.3fad74bc.js"
+    "static/js/main.013c8a0a.js"
   ]
 }
