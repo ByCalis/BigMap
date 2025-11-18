@@ -86,31 +86,29 @@ export default function McDonaldsMapApp({ username }: { username: string }) {
 
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const BACKEND_URL = "https://bigmap-production.up.railway.app";
-  // localStorage: Laden beim Start
-  useEffect(() => {
-    fetch(`${BACKEND_URL}/progress/${username}`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data.visited)) {
-          setVisited(data.visited);
-        }
-      })
-      .catch(() => console.log("❌ Fortschritt konnte nicht geladen werden"))
-      .finally(() => setIsLoaded(true)); // ✅ wichtig!
-  }, [username]);
+  const STORAGE_KEY = `mcd_visited_${username}`;
 
-  // localStorage: Speichern bei Änderung
+  // Laden beim Start aus localStorage
   useEffect(() => {
-    if (!isLoaded) return; // 👈 noch nicht geladen? Dann nichts tun
-  
-    fetch(`${BACKEND_URL}/progress`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, visited }),
-    }).catch(() => console.log("❌ Fortschritt konnte nicht gespeichert werden"));
-  }, [visited, username, isLoaded]);
-  
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          setVisited(parsed);
+        }
+      } catch {
+        // ignorieren
+      }
+    }
+    setIsLoaded(true);
+  }, [STORAGE_KEY]);
+
+  // Speichern bei Änderung
+  useEffect(() => {
+    if (!isLoaded) return;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(visited));
+  }, [visited, isLoaded, STORAGE_KEY]);
 
   const toggleVisited = (id: number) => {
     setVisited((prev) =>
@@ -140,10 +138,10 @@ export default function McDonaldsMapApp({ username }: { username: string }) {
         point([mcd.coords[1], mcd.coords[0]], { id: mcd.id })
       )
     );
-  
+
     const bounds = bbox(points);
     const voronoiResult = voronoi(points, { bbox: bounds });
-  
+
     if (voronoiResult && voronoiResult.features.length > 0) {
       // IDs korrekt übernehmen
       voronoiResult.features.forEach((feature, index) => {
@@ -153,11 +151,11 @@ export default function McDonaldsMapApp({ username }: { username: string }) {
           id: pointProps?.id ?? index,
         };
       });
-  
+
       setVoronoiPolygons(voronoiResult.features);
     }
   }, []);
-  
+
 
   const visitedCount = visited.length;
   const totalCount = mcDonalds.length;

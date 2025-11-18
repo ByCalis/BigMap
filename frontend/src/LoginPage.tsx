@@ -6,24 +6,19 @@ export default function LoginPage({ onLogin }: { onLogin: (user: string) => void
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-  
-    try {
-      const res = await fetch("https://bigmap-production.up.railway.app/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
-      });
-  
-      if (res.ok) {
-        onLogin(username);
-      } else {
-        setError("Login fehlgeschlagen. Prüfe deine Zugangsdaten.");
-      }
-    } catch (err) {
-      console.error(err);
-      setError("Serverfehler");
+
+    // User in users.ts suchen
+    const user = users.find(
+      (u) => u.username === username && u.password === password
+    );
+
+    if (user) {
+      setError("");
+      onLogin(username);
+    } else {
+      setError("Login fehlgeschlagen. Prüfe deine Zugangsdaten.");
     }
   };
 
